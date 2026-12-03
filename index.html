@@ -1,0 +1,917 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070b">
+
+<title>ZTI | Construimos tu presencia digital</title>
+<meta name="description" content="Diseñamos y desarrollamos páginas web modernas para negocios de todo México.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #05070b;
+    --surface: #0c111b;
+    --blue: #087cff;
+    --cyan: #36baff;
+    --white: #ffffff;
+    --gray: #9ba8ba;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(5,7,11,.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.logo span, footer .logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--gray);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.nav-button {
+    background: var(--blue);
+    padding: 12px 19px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 760px;
+    display: flex;
+    align-items: center;
+    padding: 150px 0 100px;
+    background:
+    radial-gradient(ellipse at 75% 40%, rgba(0,124,255,.20), transparent 45%),
+    radial-gradient(ellipse at 15% 80%, rgba(0,70,180,.10), transparent 45%);
+}
+
+.hero-content { max-width: 850px; }
+
+.eyebrow {
+    display: inline-block;
+    color: var(--cyan);
+    border: 1px solid rgba(54,186,255,.3);
+    background: rgba(8,124,255,.08);
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 88px);
+    line-height: 1.04;
+    font-weight: 900;
+    letter-spacing: -4px;
+}
+
+.hero h1 span { color: var(--blue); }
+
+.hero-description {
+    color: var(--gray);
+    max-width: 590px;
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 28px 0 35px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 23px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn-primary { background: var(--blue); }
+
+.btn-primary:hover {
+    background: #0061d0;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid #34445a;
+}
+
+.btn-outline:hover {
+    border-color: var(--blue);
+    color: var(--cyan);
+}
+
+/* PHILOSOPHY */
+
+.philosophy {
+    padding: 95px 0;
+    text-align: center;
+    background:
+    radial-gradient(ellipse at center,rgba(8,124,255,.17),transparent 65%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-tag {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 17px;
+}
+
+.philosophy blockquote {
+    font-size: clamp(25px,4vw,42px);
+    line-height: 1.5;
+    font-weight: 800;
+    max-width: 900px;
+    margin: 35px auto;
+}
+
+.philosophy blockquote span { color: var(--cyan); }
+
+.author {
+    color: var(--gray);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* STATS */
+
+.stats {
+    border-bottom: 1px solid var(--border);
+    background: #080c13;
+    padding: 35px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    text-align: center;
+    gap: 20px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.stat span {
+    color: var(--gray);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* GENERAL SECTIONS */
+
+section:not(.hero):not(.philosophy) {
+    scroll-margin-top: 85px;
+}
+
+.section-title {
+    font-size: clamp(32px,5vw,48px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.section-text {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 650px;
+}
+
+/* ABOUT */
+
+.about {
+    background: #080c13;
+    padding: 105px 0;
+}
+
+.about-box {
+    max-width: 850px;
+    border-left: 3px solid var(--blue);
+    padding-left: 35px;
+}
+
+.about-box p {
+    color: #b6c2d2;
+    font-size: 15px;
+    line-height: 2;
+    margin: 20px 0;
+}
+
+.about-box .highlight {
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+/* SERVICES */
+
+.services {
+    padding: 105px 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-top: 45px;
+}
+
+.service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--blue);
+}
+
+.service-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: rgba(8,124,255,.13);
+    border-radius: 10px;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.service-card h3 {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.service-card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* PRICING */
+
+.pricing {
+    background: #080c13;
+    padding: 105px 0;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-top: 50px;
+    align-items: stretch;
+}
+
+.price-card {
+    background: #0d1420;
+    border: 1px solid var(--border);
+    padding: 35px 27px;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    transition: .3s;
+}
+
+.price-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--blue);
+}
+
+.price-card.featured {
+    border: 1px solid var(--blue);
+    background: linear-gradient(160deg,#101d32,#0b111b);
+    box-shadow: 0 0 35px rgba(8,124,255,.12);
+}
+
+.plan-label {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.plan-name {
+    font-size: 22px;
+    font-weight: 900;
+    margin: 15px 0;
+}
+
+.plan-price {
+    font-size: 43px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.plan-price small {
+    font-size: 13px;
+    color: var(--gray);
+    letter-spacing: 0;
+}
+
+.plan-description {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 20px 0;
+    min-height: 45px;
+}
+
+.features {
+    list-style: none;
+    margin: 10px 0 30px;
+    flex: 1;
+}
+
+.features li {
+    font-size: 12px;
+    color: #c3cede;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.features li::before {
+    content: "✓";
+    color: var(--cyan);
+    font-weight: 900;
+    margin-right: 10px;
+}
+
+.price-card .btn {
+    text-align: center;
+    width: 100%;
+}
+
+.pricing-note {
+    color: var(--gray);
+    font-size: 11px;
+    line-height: 1.9;
+    margin-top: 30px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: #080c13;
+    text-align: center;
+    padding: 105px 0;
+}
+
+.contact-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.contact-content .section-text { margin: auto; }
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.contact-details {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+footer .logo { margin-bottom: 12px; }
+
+footer p {
+    color: var(--gray);
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+    .services-grid, .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links { gap: 14px; }
+
+    .nav-links a { font-size: 10px; }
+
+    .nav-button { display: none; }
+}
+
+@media(max-width:550px) {
+    .container { width: 90%; }
+
+    .navbar { height: 70px; }
+
+    .logo { font-size: 24px; }
+
+    .nav-links { gap: 10px; }
+
+    .nav-links a { font-size: 9px; }
+
+    .hero { min-height: 680px; }
+
+    .hero h1 { letter-spacing: -2px; }
+
+    .hero-description { font-size: 14px; }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .about-box { padding-left: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+
+        <a href="#inicio" class="logo">Z<span>TI</span></a>
+
+        <nav class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#filosofia">Filosofía</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#precios">Precios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <a href="#contacto" class="nav-button">HABLEMOS</a>
+
+    </div>
+</header>
+
+<!-- INICIO -->
+
+<section class="hero" id="inicio">
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                TECNOLOGÍA · DISEÑO · INNOVACIÓN
+            </div>
+
+            <h1>
+                IDEAS QUE<br>
+                SE CONVIERTEN<br>
+                EN <span>REALIDAD.</span>
+            </h1>
+
+            <p class="hero-description">
+                Creamos páginas web modernas y profesionales
+                para negocios que buscan destacar, conectar
+                con sus clientes y crecer en el mundo digital.
+            </p>
+
+            <div class="buttons">
+                <a href="#precios" class="btn btn-primary">
+                    EXPLORAR PAQUETES →
+                </a>
+
+                <a href="#nosotros" class="btn btn-outline">
+                    CONOCER ZTI
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FILOSOFÍA: AHORA VA INMEDIATAMENTE DESPUÉS DEL INICIO -->
+
+<section class="philosophy" id="filosofia">
+
+    <div class="container">
+
+        <div class="section-tag">NUESTRA FILOSOFÍA</div>
+
+        <blockquote class="reveal">
+            "No me comeré el mundo en una mordida,
+            serán dos, porque la primera será el
+            <span>fallo que me hará crecer.</span>"
+        </blockquote>
+
+        <div class="author">
+            FUNDADOR DE ZTI
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STATS -->
+
+<div class="stats">
+    <div class="container stats-grid">
+
+        <div class="stat">
+            <strong>Diseño</strong>
+            <span>IDENTIDAD VISUAL</span>
+        </div>
+
+        <div class="stat">
+            <strong>Desarrollo</strong>
+            <span>TECNOLOGÍA WEB</span>
+        </div>
+
+        <div class="stat">
+            <strong>Innovación</strong>
+            <span>VISIÓN DIGITAL</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- NOSOTROS -->
+
+<section class="about" id="nosotros">
+    <div class="container">
+
+        <div class="section-tag">NUESTRA HISTORIA</div>
+
+        <h2 class="section-title">Detrás de ZTI.</h2>
+
+        <div class="about-box reveal">
+
+            <p>
+                Soy un adolescente trabajando en algo que le gusta.
+                Alguien que se esfuerza y no deja de lado sus
+                responsabilidades y, sobre todo, alguien con mucha
+                hambre de crecer.
+            </p>
+
+            <p>
+                ZTI nace de una pasión por la tecnología,
+                de las ganas de aprender y del deseo de construir
+                algo propio.
+            </p>
+
+            <p>
+                Sabemos que estamos comenzando desde abajo,
+                pero tenemos grandes objetivos y la determinación
+                de trabajar para alcanzarlos.
+            </p>
+
+            <p>
+                Porque creemos que algo que hoy comienza siendo
+                pequeño puede terminar convirtiéndose en algo grande.
+            </p>
+
+            <p class="highlight">
+                Esto es ZTI. Apenas estamos comenzando.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+<!-- SERVICIOS -->
+
+<section class="services" id="servicios">
+    <div class="container">
+
+        <div class="section-tag">LO QUE HACEMOS</div>
+
+        <h2 class="section-title">Creamos soluciones digitales.</h2>
+
+        <p class="section-text">
+            Transformamos ideas en experiencias digitales.
+            Diseñamos páginas web adaptadas a la identidad
+            y las necesidades de cada negocio.
+        </p>
+
+        <div class="services-grid">
+
+            <article class="service-card reveal">
+                <div class="service-icon">✦</div>
+                <h3>Diseño web</h3>
+                <p>
+                    Diseños modernos y personalizados
+                    que representan la esencia de tu negocio.
+                </p>
+            </article>
+
+            <article class="service-card reveal">
+                <div class="service-icon">⌘</div>
+                <h3>Desarrollo web</h3>
+                <p>
+                    Páginas funcionales, adaptables
+                    y construidas para diferentes dispositivos.
+                </p>
+            </article>
+
+            <article class="service-card reveal">
+                <div class="service-icon">↗</div>
+                <h3>Presencia digital</h3>
+                <p>
+                    Ayudamos a que tus clientes conozcan
+                    tus servicios, productos y contacto.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- PRECIOS -->
+
+<section class="pricing" id="precios">
+    <div class="container">
+
+        <div class="section-tag">NUESTROS PAQUETES</div>
+
+        <h2 class="section-title">El siguiente paso comienza aquí.</h2>
+
+        <p class="section-text">
+            Soluciones accesibles para emprendedores,
+            pequeños negocios y empresas que quieren
+            mejorar su presencia en internet.
+        </p>
+
+        <div class="pricing-grid">
+
+            <article class="price-card reveal">
+
+                <div class="plan-label">PARA COMENZAR</div>
+
+                <h3 class="plan-name">STARTER</h3>
+
+                <div class="plan-price">$799 <small>MXN</small></div>
+
+                <p class="plan-description">
+                    Lo esencial para comenzar a tener
+                    presencia en internet.
+                </p>
+
+                <ul class="features">
+                    <li>Una sección principal</li>
+                    <li>Diseño personalizado</li>
+                    <li>Adaptación a celulares</li>
+                    <li>Botón de WhatsApp</li>
+                    <li>Enlaces a redes sociales</li>
+                </ul>
+
+                <a href="https://wa.me/526565965503?text=Hola%20ZTI%2C%20me%20interesa%20el%20paquete%20Starter."
+                class="btn btn-outline">ELEGIR STARTER</a>
+
+            </article>
+
+            <article class="price-card featured reveal">
+
+                <div class="plan-label">EL EQUILIBRIO PERFECTO</div>
+
+                <h3 class="plan-name">PROFESSIONAL</h3>
+
+                <div class="plan-price">$1,299 <small>MXN</small></div>
+
+                <p class="plan-description">
+                    Una presencia digital más completa
+                    para tu negocio.
+                </p>
+
+                <ul class="features">
+                    <li>Hasta 5 secciones</li>
+                    <li>Diseño personalizado</li>
+                    <li>Adaptación a dispositivos</li>
+                    <li>Galería de imágenes</li>
+                    <li>Catálogo de productos</li>
+                    <li>Botón de WhatsApp</li>
+                    <li>SEO básico</li>
+                    <li>Formulario de contacto</li>
+                </ul>
+
+                <a href="https://wa.me/526565965503?text=Hola%20ZTI%2C%20me%20interesa%20el%20paquete%20Professional."
+                class="btn btn-primary">ELEGIR PROFESSIONAL</a>
+
+            </article>
+
+            <article class="price-card reveal">
+
+                <div class="plan-label">MÁXIMA PERSONALIZACIÓN</div>
+
+                <h3 class="plan-name">PREMIUM</h3>
+
+                <div class="plan-price">$1,999 <small>MXN</small></div>
+
+                <p class="plan-description">
+                    Una experiencia digital más completa
+                    y personalizada.
+                </p>
+
+                <ul class="features">
+                    <li>Hasta 8 secciones</li>
+                    <li>Diseño personalizado avanzado</li>
+                    <li>Adaptación a dispositivos</li>
+                    <li>Catálogo avanzado</li>
+                    <li>Galería de imágenes</li>
+                    <li>Animaciones y efectos</li>
+                    <li>SEO básico</li>
+                    <li>Formulario de contacto</li>
+                    <li>Integración de WhatsApp</li>
+                </ul>
+
+                <a href="https://wa.me/526565965503?text=Hola%20ZTI%2C%20me%20interesa%20el%20paquete%20Premium."
+                class="btn btn-outline">ELEGIR PREMIUM</a>
+
+            </article>
+
+        </div>
+
+        <p class="pricing-note">
+            Los precios incluyen desarrollo y publicación mediante
+            GitHub Pages para proyectos compatibles. Dominio
+            personalizado, alojamiento externo y funciones
+            especiales no están incluidos y se cotizan por separado.
+        </p>
+
+    </div>
+</section>
+
+<!-- CONTACTO -->
+
+<section class="contact" id="contacto">
+    <div class="container contact-content">
+
+        <div class="section-tag">HAGAMOS ALGO GRANDE</div>
+
+        <h2 class="section-title">
+            Tu idea merece llegar más lejos.
+        </h2>
+
+        <p class="section-text">
+            Cuéntanos qué tienes en mente.
+            En ZTI queremos conocer tu proyecto
+            y ayudarte a llevarlo al mundo digital.
+        </p>
+
+        <div class="contact-buttons">
+
+            <a href="https://wa.me/526565965503"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer">
+                CONTACTAR POR WHATSAPP
+            </a>
+
+            <a href="https://www.instagram.com/maybe__iker/"
+            class="btn btn-outline"
+            target="_blank"
+            rel="noopener noreferrer">
+                INSTAGRAM
+            </a>
+
+        </div>
+
+        <div class="contact-details">
+            WhatsApp: 656 596 5503<br>
+            Instagram: @maybe__iker
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="logo">Z<span>TI</span></div>
+
+        <p>TECNOLOGÍA · DISEÑO · INNOVACIÓN</p>
+
+        <p>© 2026 ZTI. Todos los derechos reservados.</p>
+
+        <p>Apenas estamos comenzando.</p>
+
+    </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, {threshold: 0.12});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
+```
